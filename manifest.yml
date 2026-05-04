@@ -1,0 +1,32 @@
+modules:
+  jira:adminPage:
+    - key: admin-main-page
+      resource: admin-main
+      resolver:
+        function: resolver
+      title: App admin
+      render: native
+    - key: admin-configure-page
+      resource: admin-configure
+      resolver:
+        function: resolver
+      title: Configure
+      useAsConfig: true
+      render: native
+  function:
+    - key: resolver
+      handler: index.handler
+permissions:
+  scopes:
+    - storage:app
+resources:
+  - key: admin-main
+    path: src/frontend/main.jsx
+  - key: admin-configure
+    path: src/frontend/configure.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/c4bd3102-f467-4bc4-8d35-39841c489c0a
